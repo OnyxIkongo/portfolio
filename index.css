@@ -1,0 +1,224 @@
+body {
+    font-family: sans-serif;
+    background-color: #ffffff;
+    color: #6e6565;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+header {
+    background-color: #fff;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000000;
+}
+.menu-toggle {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 101;
+}
+.burger-icon {
+    display: block;
+    cursor: pointer;
+    position: relative;
+    z-index: 100;
+}
+.burger-icon img {
+    width: 50px;
+    height: auto;
+}
+.menu {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    text-align: center;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.menu-toggle:checked ~ .menu {
+    transform: translateX(0);
+}
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.menu li {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+.menu li:last-child {
+    border-bottom: none;
+}
+.menu a {
+    display: block;
+    padding: 1rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: background-color 0.2s ease-in-out;
+}
+.menu a:hover {
+    background-color: #f0f0f0;
+}
+main {
+  padding: 2rem 1rem;
+  flex-grow: 1;
+  margin-bottom: 2rem;
+}
+.hero {
+    text-align: center;
+    padding: 3rem 0;
+}
+.hero img {
+    width: 200px;
+    height: 200px;
+    border: #000000;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+.hero-content h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+.hero-content p {
+    margin-bottom: 1.5rem;
+    color: #000000;
+}
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    background-color: #ff0000;
+    color: #fff;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background-color 0.2s ease-in-out;
+}
+.button:hover {
+    background-color: #454f58;
+}
+footer {
+    background-color: #ff0000;
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    width: 100%;
+}
+.footer-content {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.footer-content p {
+    margin-bottom: 0.5rem;
+}
+.footer-content a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+.footer-content a:hover {
+    color: #ddd;
+}
+.social-icons {
+    margin-top: 1rem;
+}
+.social-icons a {
+    display: inline-block;
+    margin: 0 0.5rem;
+}
+.social-icons img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #fff;
+}
+@media screen and (min-width: 768px) {
+    .menu-toggle,
+    .burger-icon {
+        display: none;
+    }
+    .menu {
+        position: static;
+        transform: translateX(0);
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .menu ul {
+        display: flex;
+    }
+    .menu li {
+        border-bottom: none;
+        padding: 0;
+        margin-left: 1.5rem;
+    }
+    .menu a {
+        padding: 0.5rem 1rem;
+    }
+    main {
+        padding: 3rem;
+        margin-bottom: 3rem;
+    }
+    .hero {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: left;
+    }
+    .hero img {
+        width: 200px;
+        height: 200px;
+        margin-right: 2rem;
+        margin-bottom: 0;
+    }
+    .hero-content {
+        flex: 1;
+    }
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .footer-content p,
+    .social-icons {
+        margin-bottom: 0;
+    }
+}
+@media screen and (min-width: 1200px) {
+    main {
+        padding: 4rem;
+        margin-bottom: 4rem;
+    }
+    .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
